@@ -15,9 +15,10 @@ from flask import (
     redirect,
     url_for,
     flash,
-    session as flask_session
+    session as flask_session,
+    send_from_directory
 )
-from flask_wtf.csrf import CSRFProtect
+
 from flask_login import (
     login_user,
     logout_user,
@@ -57,6 +58,18 @@ DATABASE_PATH = os.path.join(
 )
 
 app = Flask(__name__)
+
+@app.route("/service-worker.js")
+def service_worker():
+    response = send_from_directory(
+        app.static_folder,
+        "service-worker.js"
+    )
+
+    response.headers["Service-Worker-Allowed"] = "/"
+    response.headers["Cache-Control"] = "no-cache"
+
+    return response
 
 # ============================================================
 # APPLICATION SECURITY CONFIGURATION
