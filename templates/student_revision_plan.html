@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Revision Plan | Cortex Connect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5fc;
+            color: #292747;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #7453df, #4c70df);
+            color: white;
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+        }
+
+        .hero h2 {
+            margin-bottom: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .stat-card h3 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #6546d7;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .progress-section {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .progress-section h3 {
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            background: #ececf4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #7453df, #4c70df);
+            border-radius: 10px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .task-header h3 {
+            font-size: 19px;
+        }
+
+        .priority {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .high {
+            background: #ffe5e5;
+            color: #d63031;
+        }
+
+        .medium {
+            background: #fff0d5;
+            color: #d68910;
+        }
+
+        .low {
+            background: #dff7e8;
+            color: #219653;
+        }
+
+        .task-details {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .performance {
+            margin-bottom: 15px;
+        }
+
+        .performance-bar {
+            width: 100%;
+            height: 9px;
+            background: #ececf4;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: #6546d7;
+        }
+
+        .recommendation {
+            background: #f5f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .practice {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .task-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .status {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .completed {
+            color: #219653;
+        }
+
+        .pending {
+            color: #d68910;
+        }
+
+        .complete-btn {
+            background: #6546d7;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .complete-btn:hover {
+            opacity: 0.9;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            color: #777;
+            line-height: 1.8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #6546d7;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-top: 15px;
+        }
+
+        .flash {
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #e8f5e9;
+            color: #247a3c;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            body {
+                padding: 18px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>◈ Personalised Revision Plan</h1>
+
+        <p>
+            Your personalised study recommendations based on your
+            viva performance.
+        </p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="hero">
+
+        <h2>Your Learning Roadmap</h2>
+
+        <p>
+            Focus on your weaker topics first and improve your
+            overall preparation through regular revision.
+        </p>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>{{ total_tasks }}</h3>
+            <p>Total Revision Tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ pending_tasks }}</h3>
+            <p>Pending Tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ completed_tasks }}</h3>
+            <p>Completed Tasks</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ completion_percentage }}%</h3>
+            <p>Completion Progress</p>
+        </div>
+
+    </div>
+
+    <div class="progress-section">
+
+        <h3>Overall Revision Progress</h3>
+
+        <div class="progress">
+
+            <div class="progress-bar"
+                 style="width: {{ completion_percentage }}%;">
+            </div>
+
+        </div>
+
+        <p style="margin-top: 10px; color: #777; font-size: 13px;">
+            {{ completed_tasks }} out of {{ total_tasks }}
+            revision tasks completed.
+        </p>
+
+    </div>
+
+    <h2 class="section-title">Your Revision Tasks</h2>
+
+    {% if tasks %}
+
+        {% for task in tasks %}
+
+            <div class="task-card">
+
+                <div class="task-header">
+
+                    <h3>{{ task.topic.name }}</h3>
+
+                    <span class="priority
+                        {% if task.priority == 'High' %}
+                            high
+                        {% elif task.priority == 'Medium' %}
+                            medium
+                        {% else %}
+                            low
+                        {% endif %}">
+                        {{ task.priority }} Priority
+                    </span>
+
+                </div>
+
+                <p class="task-details">
+                    Subject: {{ task.topic.unit.subject.name }}<br>
+                    Unit: {{ task.topic.unit.title }}<br>
+                    Attempts: {{ task.attempts }}
+                </p>
+
+                <div class="performance">
+
+                    <strong>Performance: {{ task.performance }}%</strong>
+
+                    <div class="performance-bar">
+
+                        <div class="performance-fill"
+                             style="width: {{ task.performance }}%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="recommendation">
+
+                    <strong>Recommended Action:</strong><br>
+
+                    {{ task.recommendation }}
+
+                </div>
+
+                <div class="practice">
+
+                    {% if task.practice_mcq %}
+                        <span>✓ Practise MCQs</span>
+                    {% endif %}
+
+                    {% if task.practice_descriptive %}
+                        <span>✓ Practise Descriptive Questions</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="task-footer">
+
+                    <span class="status
+                        {% if task.status == 'Completed' %}
+                            completed
+                        {% else %}
+                            pending
+                        {% endif %}">
+
+                        {{ task.status }}
+
+                    </span>
+
+                    <form method="POST"action="{{ url_for('complete_revision_task', task_id=task.id) }}">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="complete-btn">
+
+                            {% if task.status == 'Completed' %}
+                                Mark as Pending
+                            {% else %}
+                                Mark as Completed
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <h3>No Revision Tasks Available Yet</h3>
+
+            <p>
+                Complete at least one viva session to generate
+                your personalised revision recommendations.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('student_dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

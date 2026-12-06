@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Viva Setup | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #f7f7fc;
+            color: #292844;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: white;
+            padding: 42px;
+            border-radius: 20px;
+            border: 1px solid #eeebf7;
+            box-shadow: 0 10px 40px rgba(40, 35, 90, 0.06);
+        }
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 35px;
+            color: #302e4d;
+            letter-spacing: -0.7px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #6c4ceb, #3185e8);
+            color: white;
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: #6546d9;
+        }
+
+        /* HEADING */
+
+        .heading-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #efebff;
+            color: #6546d9;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #292844;
+        }
+
+        .subtitle {
+            color: #9290a5;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        /* SUBJECT */
+
+        .subject-box {
+            background: linear-gradient(110deg, #f2efff, #edf5ff);
+            padding: 20px;
+            border-radius: 13px;
+            margin-bottom: 30px;
+            border: 1px solid #e8e4fb;
+        }
+
+        .subject-label {
+            font-size: 10px;
+            color: #9290a5;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .subject-box strong {
+            color: #6546d9;
+            font-size: 19px;
+        }
+
+        .subject-box p {
+            color: #77758e;
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 27px;
+        }
+
+        .form-heading {
+            font-size: 15px;
+            font-weight: 700;
+            color: #34324e;
+            margin-bottom: 15px;
+        }
+
+        /* QUESTION TYPE */
+
+        .type-option {
+            display: block;
+            border: 1px solid #eeebf6;
+            padding: 17px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .type-option:hover {
+            border-color: #8b76e9;
+            background: #faf9ff;
+        }
+
+        .type-option:has(input:checked) {
+            border-color: #7453df;
+            background: #f6f3ff;
+            box-shadow: 0 3px 12px rgba(108, 76, 235, 0.08);
+        }
+
+        .type-option input {
+            accent-color: #6546d9;
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+            cursor: pointer;
+        }
+
+        .type-option strong {
+            color: #34324e;
+            font-size: 14px;
+        }
+
+        .type-option p {
+            color: #9290a5;
+            font-size: 12px;
+            margin: 9px 0 0 29px;
+            line-height: 1.6;
+        }
+
+        .option-description {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* QUESTION COUNT */
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e8e5f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #34324e;
+            background: #ffffff;
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        select:focus {
+            border-color: #7453df;
+            box-shadow: 0 0 0 3px rgba(108, 76, 235, 0.08);
+        }
+
+        .count-info {
+            color: #9290a5;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        /* START BUTTON */
+
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(110deg, #6c4ceb, #3185e8);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(108, 76, 235, 0.18);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 23px rgba(108, 76, 235, 0.25);
+        }
+
+        /* BACK LINK */
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #77758e;
+            font-size: 12px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #6546d9;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f0eef6;
+            color: #aaa7b9;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 15px;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 27px 20px;
+                margin-top: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .logo {
+                font-size: 20px;
+                margin-bottom: 27px;
+            }
+
+            .subject-box {
+                padding: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="container">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ◈
+            </div>
+
+            Cortex<span>Connect</span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <div class="heading-tag">
+            PERSONALIZED LEARNING
+        </div>
+
+        <h1>Configure Your Viva</h1>
+
+        <p class="subtitle">
+            Customize your practice session, choose your question type
+            and prepare to test your knowledge.
+        </p>
+
+
+        <!-- SUBJECT -->
+
+        <div class="subject-box">
+
+            <div class="subject-label">
+                SELECTED SUBJECT
+            </div>
+
+            <strong>{{ subject.name }}</strong>
+
+            <p>
+                Choose your preferred practice mode and begin your
+                personalized viva session.
+            </p>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- QUESTION TYPE -->
+
+            <div class="form-group">
+
+                <div class="form-heading">
+                    01. Choose Question Type
+                </div>
+
+
+                <label class="type-option">
+
+                    <div class="option-description">
+
+                        <input
+                            type="radio"
+                            name="question_type"
+                            value="mixed"
+                            checked
+                        >
+
+                        <strong>Mixed Viva</strong>
+
+                    </div>
+
+                    <p>
+                        Practise both MCQ and descriptive questions
+                        for a balanced learning experience.
+                    </p>
+
+                </label>
+
+
+                <label class="type-option">
+
+                    <div class="option-description">
+
+                        <input
+                            type="radio"
+                            name="question_type"
+                            value="mcq"
+                        >
+
+                        <strong>MCQ Viva</strong>
+
+                    </div>
+
+                    <p>
+                        Test your knowledge through multiple-choice
+                        questions and identify correct answers.
+                    </p>
+
+                </label>
+
+
+                <label class="type-option">
+
+                    <div class="option-description">
+
+                        <input
+                            type="radio"
+                            name="question_type"
+                            value="descriptive"
+                        >
+
+                        <strong>Descriptive Viva</strong>
+
+                    </div>
+
+                    <p>
+                        Explain technical concepts in your own words
+                        and receive marks and feedback.
+                    </p>
+
+                </label>
+
+            </div>
+
+
+            <!-- QUESTION COUNT -->
+
+            <div class="form-group">
+
+                <div class="form-heading">
+                    02. Select Number of Questions
+                </div>
+
+                <select
+                    name="question_count"
+                    id="question_count"
+                >
+
+                    <option value="5">5 Questions</option>
+
+                    <option value="10" selected>
+                        10 Questions
+                    </option>
+
+                    <option value="15">15 Questions</option>
+
+                    <option value="20">20 Questions</option>
+
+                </select>
+
+                <p class="count-info" id="questionInfo">
+                    📚 Available questions: {{ available_questions }}
+                </p>
+
+            </div>
+
+
+            <!-- START -->
+
+            <button type="submit" class="start-btn">
+                Start Viva Practice &nbsp; →
+            </button>
+
+        </form>
+
+
+        <!-- BACK -->
+
+        <a href="{{ url_for('student_dashboard') }}"
+           class="back-link">
+
+            ← Back to Student Dashboard
+
+        </a>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            © 2026 Cortex Connect |
+            Intelligent Learning and Viva Practice Platform
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

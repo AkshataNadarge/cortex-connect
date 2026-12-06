@@ -4,3 +4,19 @@ instance/
 __pycache__/
 *.pyc
 .env
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# Python files
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/

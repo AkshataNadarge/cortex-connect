@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cortex Connect | Viva Practice</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f6f7fc;
+            color: #252842;
+        }
+
+        /* ==============================
+           TOP NAVIGATION
+        ============================== */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #ececf4;
+            box-shadow: 0 3px 15px rgba(30, 35, 80, 0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #292b48;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6657dc, #3985e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 19px;
+        }
+
+        .exit-button {
+            text-decoration: none;
+            color: #6255d5;
+            background: #f0efff;
+            padding: 11px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .exit-button:hover {
+            background: #e5e2ff;
+        }
+
+        /* ==============================
+           MAIN CONTAINER
+        ============================== */
+
+        .container {
+            max-width: 950px;
+            margin: 42px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading-label {
+            display: inline-block;
+            color: #6355d8;
+            background: #eeedff;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            margin-bottom: 13px;
+        }
+
+        .heading h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #252842;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #85899e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ==============================
+           FLASH MESSAGE
+        ============================== */
+
+        .flash {
+            padding: 13px 16px;
+            margin-bottom: 16px;
+            border-radius: 10px;
+            background: #fff1f0;
+            color: #b42318;
+            font-size: 13px;
+            border: 1px solid #ffd6d2;
+        }
+
+        /* ==============================
+           MAIN PRACTICE CARD
+        ============================== */
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            border: 1px solid #ededf5;
+            box-shadow: 0 8px 30px rgba(35, 40, 90, 0.055);
+        }
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .badge {
+            background: #eeedff;
+            color: #5d50d1;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .question-number {
+            color: #777d92;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           PROGRESS BAR
+        ============================== */
+
+        .progress-background {
+            height: 9px;
+            background: #ededf5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6655dc, #3888e9);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        /* ==============================
+           QUESTION SECTION
+        ============================== */
+
+        .topic {
+            display: inline-block;
+            color: #6355d8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            margin-bottom: 13px;
+            background: #f5f3ff;
+            padding: 7px 11px;
+            border-radius: 6px;
+        }
+
+        .question-text {
+            font-size: 23px;
+            line-height: 1.65;
+            font-weight: 700;
+            color: #252842;
+            margin-bottom: 20px;
+        }
+
+        /* ==============================
+           VOICE CONTROLS
+        ============================== */
+
+        .voice-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .voice-button {
+            border: 1px solid #e5e2ff;
+            background: #f1efff;
+            color: #5b4dcc;
+            padding: 11px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .voice-button:hover {
+            background: #e6e2ff;
+            border-color: #c9c2ff;
+            transform: translateY(-1px);
+        }
+
+        #voice-status {
+            font-size: 12px;
+            color: #777d92;
+            line-height: 1.5;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eeeeF5;
+            margin: 27px 0;
+        }
+
+        /* ==============================
+           ANSWER SECTION
+        ============================== */
+
+        .answer-heading {
+            font-size: 15px;
+            font-weight: 800;
+            color: #292b48;
+            margin-bottom: 15px;
+        }
+
+        .answer-subtitle {
+            font-size: 12px;
+            color: #9296a8;
+            margin-top: -8px;
+            margin-bottom: 17px;
+        }
+
+        /* MCQ OPTIONS */
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border: 1px solid #e5e6ef;
+            border-radius: 11px;
+            padding: 16px;
+            margin-bottom: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #ffffff;
+        }
+
+        .option:hover {
+            border-color: #8175e8;
+            background: #faf9ff;
+        }
+
+        .option:has(input:checked) {
+            border-color: #6658dc;
+            background: #f4f2ff;
+            box-shadow: 0 0 0 2px rgba(101, 88, 216, 0.07);
+        }
+
+        .option input {
+            accent-color: #5b4ed2;
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option span {
+            font-size: 14px;
+            color: #444963;
+            line-height: 1.6;
+        }
+
+        /* DESCRIPTIVE ANSWER */
+
+        textarea {
+            width: 100%;
+            min-height: 175px;
+            border: 1px solid #dfe1ec;
+            border-radius: 12px;
+            padding: 17px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333750;
+            resize: vertical;
+            outline: none;
+            background: #fdfdff;
+            transition: 0.2s;
+        }
+
+        textarea::placeholder {
+            color: #a3a6b5;
+        }
+
+        textarea:focus {
+            border-color: #6558d8;
+            box-shadow: 0 0 0 3px rgba(101, 88, 216, 0.09);
+            background: white;
+        }
+
+        /* ==============================
+           SUBMISSION SECTION
+        ============================== */
+
+        .submit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #eeeeF5;
+            flex-wrap: wrap;
+        }
+
+        .note {
+            color: #898da0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .submit-button {
+            border: none;
+            background: linear-gradient(120deg, #6252d5, #3281e3);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 13px rgba(83, 91, 210, 0.19);
+            transition: 0.2s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 17px rgba(83, 91, 210, 0.25);
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #a0a3b2;
+            font-size: 11px;
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media(max-width: 650px) {
+
+            .topbar {
+                padding: 0 5%;
+                height: 65px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .container {
+                margin: 28px auto;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .question-text {
+                font-size: 19px;
+            }
+
+            .option {
+                padding: 13px;
+            }
+
+            .submit-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .submit-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         TOP NAVIGATION
+    ============================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            Cortex Connect
+        </div>
+
+        <a href="{{ url_for('student_dashboard') }}" class="exit-button">
+            ← Exit Practice
+        </a>
+
+    </header>
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    ============================== -->
+
+    <main class="container">
+
+        <div class="heading">
+
+            <span class="heading-label">
+                AI-POWERED LEARNING
+            </span>
+
+            <h1>Viva Practice Session</h1>
+
+            <p>
+                Test your knowledge, improve your answers and build confidence
+                through interactive viva practice.
+            </p>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- PRACTICE CARD -->
+
+        <section class="card">
+
+
+            <!-- QUESTION INFORMATION -->
+
+            <div class="question-info">
+
+                <span class="badge">
+                    📘 {{ viva.subject.name }}
+                </span>
+
+                <span class="question-number">
+                    Question {{ current_number }} of {{ total_questions }}
+                </span>
+
+            </div>
+
+
+            <!-- PROGRESS BAR -->
+
+            <div class="progress-background">
+
+                <div class="progress-fill"
+                     style="width: {{ (current_number / total_questions * 100) | round(0) }}%;">
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION -->
+
+            <div class="topic">
+                TOPIC: {{ question.topic.name }}
+            </div>
+
+            <h2 class="question-text" id="question-text">
+                {{ question.text }}
+            </h2>
+
+
+            <!-- QUESTION VOICE CONTROLS -->
+
+            <div class="voice-row">
+
+                <button
+                    type="button"
+                    class="voice-button"
+                    onclick="speakQuestion()">
+
+                    🔊 Read Question
+
+                </button>
+
+                <button
+                    type="button"
+                    class="voice-button"
+                    onclick="stopSpeaking()">
+
+                    🔇 Stop Speaking
+
+                </button>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- ANSWER FORM -->
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% if question.qtype|lower == "mcq" %}
+
+
+                    <!-- MCQ ANSWER -->
+
+                    <div class="answer-heading">
+                        Choose the correct answer
+                    </div>
+
+                    <p class="answer-subtitle">
+                        Select one option or use voice selection.
+                    </p>
+
+
+                    {% set option_list = question.options.split('|') if question.options else [] %}
+
+
+                    {% for option in option_list %}
+
+                        {% set cleaned_option = option.strip() %}
+
+                        {% if cleaned_option %}
+
+                            <label class="option">
+
+                                <input
+                                    type="radio"
+                                    name="answer"
+                                    value="{{ cleaned_option[0] | upper }}"
+                                    required
+                                >
+
+                                <span>
+                                    {{ cleaned_option }}
+                                </span>
+
+                            </label>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+                    <!-- MCQ VOICE INPUT -->
+
+                    <div class="voice-row">
+
+                        <button
+                            type="button"
+                            class="voice-button"
+                            onclick="startVoiceRecognition()">
+
+                            🎤 Speak MCQ Answer
+
+                        </button>
+
+                        <span id="voice-status">
+                            Say Option A, B, C or D.
+                        </span>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <!-- DESCRIPTIVE ANSWER -->
+
+                    <div class="answer-heading">
+                        Write your answer
+                    </div>
+
+                    <p class="answer-subtitle">
+                        Explain your answer clearly. You can type or speak.
+                    </p>
+
+
+                    <textarea
+                        id="answer"
+                        name="answer"
+                        placeholder="Start writing your answer here..."
+                        required
+                    ></textarea>
+
+
+                    <!-- DESCRIPTIVE VOICE INPUT -->
+
+                    <div class="voice-row">
+
+                        <button
+                            type="button"
+                            class="voice-button"
+                            onclick="startVoiceRecognition()">
+
+                            🎤 Start Speaking
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="voice-button"
+                            onclick="stopVoiceRecognition()">
+
+                            ⏹ Stop Recording
+
+                        </button>
+
+                        <span id="voice-status">
+                            You can type or speak your answer.
+                        </span>
+
+                    </div>
+
+
+                {% endif %}
+
+
+                <!-- SUBMIT ANSWER -->
+
+                <div class="submit-row">
+
+                    <span class="note">
+                        Your answer will be evaluated after submission.
+                    </span>
+
+                    <button type="submit" class="submit-button">
+                        Submit Answer →
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+        <div class="footer">
+            Cortex Connect · Smart Learning and Viva Practice Platform
+        </div>
+
+    </main>
+
+
+
+    <!-- ==============================
+         VOICE INTERACTION JAVASCRIPT
+    ============================== -->
+
+    <script>
+
+        let recognition = null;
+        let isListening = false;
+
+
+        // =========================================
+        // 1. SPEAK QUESTION
+        // =========================================
+
+        function speakQuestion() {
+
+            const question = document.getElementById("question-text");
+
+            if (!question) {
+                console.error("Question element not found.");
+                return;
+            }
+
+            if (!("speechSynthesis" in window)) {
+                alert("Your browser does not support speech synthesis.");
+                return;
+            }
+
+            const questionText = question.innerText.trim();
+
+            if (!questionText) return;
+
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(questionText);
+
+            speech.lang = "en-IN";
+            speech.rate = 0.9;
+            speech.pitch = 1;
+            speech.volume = 1;
+
+            speech.onerror = function(event) {
+                console.error("Speech error:", event.error);
+            };
+
+            window.speechSynthesis.speak(speech);
+
+        }
+
+
+        // =========================================
+        // 2. AUTOMATIC QUESTION READING
+        // =========================================
+
+        window.addEventListener("load", function() {
+
+            setTimeout(function() {
+                speakQuestion();
+            }, 1000);
+
+        });
+
+
+        // =========================================
+        // 3. STOP SPEAKING
+        // =========================================
+
+        function stopSpeaking() {
+
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+
+        }
+
+
+        // =========================================
+        // 4. START VOICE RECOGNITION
+        // =========================================
+
+        function startVoiceRecognition() {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            const status = document.getElementById("voice-status");
+
+            const answerBox = document.getElementById("answer");
+
+            const mcqOptions = document.querySelectorAll(
+                'input[name="answer"]'
+            );
+
+
+            if (!SpeechRecognition) {
+
+                if (status) {
+                    status.textContent =
+                        "Voice recognition is not supported. Use Google Chrome.";
+                }
+
+                return;
+
+            }
+
+
+            if (!answerBox && mcqOptions.length === 0) return;
+
+            if (isListening) return;
+
+
+            recognition = new SpeechRecognition();
+
+            recognition.lang = "en-IN";
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+
+            recognition.onstart = function() {
+
+                isListening = true;
+
+                if (status) {
+                    status.textContent =
+                        "Listening... Please speak your answer.";
+                }
+
+            };
+
+
+            // =====================================
+            // PROCESS SPOKEN ANSWER
+            // =====================================
+
+            recognition.onresult = function(event) {
+
+                const spokenText =
+                    event.results[0][0].transcript.trim();
+
+                const command = spokenText.toLowerCase();
+
+
+                // MCQ VOICE SELECTION
+
+                if (!answerBox) {
+
+                    const optionMatch = command.match(
+                        /(?:option|answer)?\s*([abcd])/
+                    );
+
+                    if (optionMatch) {
+
+                        const selectedOption =
+                            optionMatch[1].toUpperCase();
+
+                        const radio = document.querySelector(
+                            `input[name="answer"][value="${selectedOption}"]`
+                        );
+
+                        if (radio) {
+
+                            radio.checked = true;
+
+                            if (status) {
+                                status.textContent =
+                                    "Option " + selectedOption + " selected successfully.";
+                            }
+
+                        } else {
+
+                            if (status) {
+                                status.textContent =
+                                    "That option is not available.";
+                            }
+
+                        }
+
+                    } else {
+
+                        if (status) {
+                            status.textContent =
+                                "Please say Option A, B, C or D.";
+                        }
+
+                    }
+
+                    return;
+
+                }
+
+
+                // DESCRIPTIVE VOICE COMMANDS
+
+                if (command === "repeat question") {
+
+                    speakQuestion();
+
+                    if (status) {
+                        status.textContent = "Repeating question.";
+                    }
+
+                    return;
+
+                }
+
+
+                if (command === "submit answer") {
+
+                    document.querySelector("form").requestSubmit();
+
+                    return;
+
+                }
+
+
+                // ADD SPOKEN ANSWER TO TEXTAREA
+
+                answerBox.value +=
+                    (answerBox.value.trim() ? " " : "") + spokenText;
+
+                if (status) {
+                    status.textContent =
+                        "Voice answer added successfully.";
+                }
+
+            };
+
+
+            // =====================================
+            // VOICE ERROR HANDLING
+            // =====================================
+
+            recognition.onerror = function(event) {
+
+                if (status) {
+                    status.textContent =
+                        "Voice error: " + event.error;
+                }
+
+            };
+
+
+            recognition.onend = function() {
+
+                isListening = false;
+
+            };
+
+
+            try {
+
+                recognition.start();
+
+            } catch(error) {
+
+                isListening = false;
+
+                if (status) {
+                    status.textContent =
+                        "Unable to start microphone. Please try again.";
+                }
+
+                console.error(error);
+
+            }
+
+        }
+
+
+        // =========================================
+        // 5. STOP VOICE RECOGNITION
+        // =========================================
+
+        function stopVoiceRecognition() {
+
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+
+            isListening = false;
+
+            const status = document.getElementById("voice-status");
+
+            if (status) {
+                status.textContent = "Voice recording stopped.";
+            }
+
+        }
+
+
+        // =========================================
+        // 6. CLEANUP
+        // =========================================
+
+        window.addEventListener("beforeunload", function() {
+
+            window.speechSynthesis.cancel();
+
+            if (recognition && isListening) {
+                recognition.stop();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

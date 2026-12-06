@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(50, 50, 100, 0.12);
+        }
+
+        .left-section {
+            background: linear-gradient(145deg, #4338ca, #6d28d9, #2563eb);
+            padding: 55px 45px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #a5f3fc;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e7ff;
+        }
+
+        .features {
+            margin-top: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.16);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #c7d2fe;
+        }
+
+        .right-section {
+            padding: 60px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            color: #1e1b4b;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #6366f1;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #4f46e5;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(100deg, #4f46e5, #7c3aed);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+        }
+
+        .register-link {
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #4f46e5;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .flash-message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media(max-width: 750px) {
+
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .left-section {
+                padding: 35px;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .right-section {
+                padding: 40px 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-section">
+
+        <div class="logo">
+            Cortex<span>Connect.</span>
+        </div>
+
+        <div class="welcome">
+
+            <h1>Welcome<br>Back, Learner!</h1>
+
+            <p>
+                Continue your learning journey with Cortex Connect.
+                Practice viva questions, evaluate your knowledge
+                and improve your examination readiness.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="icon">🤖</div>
+                    AI-Powered Learning
+                </div>
+
+                <div class="feature">
+                    <div class="icon">📚</div>
+                    Smart Viva Practice
+                </div>
+
+                <div class="feature">
+                    <div class="icon">📊</div>
+                    Track Your Progress
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 Cortex Connect. Learn without limits.
+        </div>
+
+    </div>
+
+
+    <div class="right-section">
+
+        <div class="heading">
+
+            <h2>Student Login</h2>
+
+            <p>Enter your credentials to access your account.</p>
+
+        </div>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your registered email"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <div class="password-box">
+
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="button"
+                            class="toggle"
+                            onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="login-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+
+        <div class="register-link">
+
+            Don't have an account?
+
+            <a href="{{ url_for('student_register') }}">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Analytics | Cortex Connect</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #25264b;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #5146d8, #7865ed);
+            color: white;
+            padding: 28px 5%;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e8e6ff;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #5c50d9;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 30px 0 17px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(50, 40, 120, 0.07);
+        }
+
+        .stat-card p {
+            color: #777895;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #5549d6;
+            font-size: 29px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(50, 40, 120, 0.07);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(50, 40, 120, 0.07);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eeeeF5;
+            font-size: 14px;
+        }
+
+        th {
+            color: #777895;
+            background: #f8f8ff;
+        }
+
+        .score {
+            color: #5549d6;
+            font-weight: bold;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .good {
+            background: #e4f8ed;
+            color: #16834b;
+        }
+
+        .average {
+            background: #fff3d9;
+            color: #a36a00;
+        }
+
+        .weak {
+            background: #ffe7e7;
+            color: #c03939;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777895;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #8889a5;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .stats-grid,
+            .charts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 94%;
+            }
+
+            .stats-grid,
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>Teacher Performance Analytics</h1>
+
+        <p>
+            Monitor student progress, compare academic performance
+            and identify students who need support.
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+        <a href="{{ url_for('teacher_dashboard') }}" class="back-link">
+            ← Back to Teacher Dashboard
+        </a>
+
+
+        <!-- OVERVIEW -->
+
+        <h2 class="section-title">Class Performance Overview</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Registered Students</p>
+                <h2>{{ total_students }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Viva Attempts</p>
+                <h2>{{ total_sessions }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Vivas</p>
+                <h2>{{ completed_count }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Class Average</p>
+                <h2>{{ overall_average }}%</h2>
+            </div>
+
+        </div>
+
+
+        <!-- HIGHEST SCORE -->
+
+        <h2 class="section-title">Class Achievement</h2>
+
+        <div class="stat-card">
+            <p>Highest Viva Score Recorded</p>
+            <h2>{{ highest_score }}%</h2>
+        </div>
+
+
+        <!-- CHARTS -->
+
+        <h2 class="section-title">Performance Visualisation</h2>
+
+        <div class="charts-grid">
+
+            <div class="chart-card">
+
+                <h3>Student-wise Average Performance</h3>
+
+                <div class="chart-container">
+                    <canvas id="studentChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <h3>Subject-wise Class Performance</h3>
+
+                <div class="chart-container">
+                    <canvas id="subjectChart"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT PERFORMANCE TABLE -->
+
+        <h2 class="section-title">Student Performance Report</h2>
+
+        <div class="table-card">
+
+            {% if student_data %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Viva Attempts</th>
+                        <th>Average Score</th>
+                        <th>Best Score</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in student_data %}
+
+                    <tr>
+
+                        <td>{{ student.name }}</td>
+
+                        <td>{{ student.roll_no }}</td>
+
+                        <td>{{ student.attempts }}</td>
+
+                        <td class="score">
+                            {{ student.average }}%
+                        </td>
+
+                        <td>{{ student.best_score }}%</td>
+
+                        <td>
+
+                            {% if student.attempts == 0 %}
+
+                                <span class="badge average">
+                                    No Attempts
+                                </span>
+
+                            {% elif student.average >= 75 %}
+
+                                <span class="badge good">
+                                    Excellent
+                                </span>
+
+                            {% elif student.average >= 40 %}
+
+                                <span class="badge average">
+                                    Average
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge weak">
+                                    Needs Improvement
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                No registered students found.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- TOP STUDENTS -->
+
+        <h2 class="section-title">Top Performing Students</h2>
+
+        <div class="table-card">
+
+            {% if top_students %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Average Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in top_students %}
+
+                    <tr>
+                        <td>#{{ loop.index }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_no }}</td>
+                        <td class="score">
+                            {{ student.average }}%
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                No completed viva records available.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- STUDENTS NEEDING IMPROVEMENT -->
+
+        <h2 class="section-title">Students Needing Improvement</h2>
+
+        <div class="table-card">
+
+            {% if weak_students %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Attempts</th>
+                        <th>Average Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in weak_students %}
+
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll_no }}</td>
+                        <td>{{ student.attempts }}</td>
+                        <td class="score">
+                            {{ student.average }}%
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                No student performance records available.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SUBJECT TABLE -->
+
+        <h2 class="section-title">Subject-wise Class Report</h2>
+
+        <div class="table-card">
+
+            {% if subject_data %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Class Average</th>
+                        <th>Total Viva Attempts</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for subject in subject_data %}
+
+                    <tr>
+                        <td>{{ subject.name }}</td>
+
+                        <td class="score">
+                            {{ subject.average }}%
+                        </td>
+
+                        <td>{{ subject.attempts }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                No subject performance data available.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        © 2026 Cortex Connect | Teacher Analytics
+    </div>
+
+
+    <!-- CHART.JS -->
+
+    <script>
+
+        const studentLabels = {{ student_labels | tojson }};
+
+        const studentScores = {{ student_scores | tojson }};
+
+        const subjectLabels = {{ subject_labels | tojson }};
+
+        const subjectScores = {{ subject_scores | tojson }};
+
+
+        // STUDENT PERFORMANCE CHART
+
+        new Chart(
+            document.getElementById("studentChart"),
+            {
+                type: "bar",
+
+                data: {
+                    labels: studentLabels,
+
+                    datasets: [{
+                        label: "Average Score (%)",
+                        data: studentScores,
+                        backgroundColor: "#7161df",
+                        borderRadius: 7
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            }
+        );
+
+
+        // SUBJECT PERFORMANCE CHART
+
+        new Chart(
+            document.getElementById("subjectChart"),
+            {
+                type: "bar",
+
+                data: {
+                    labels: subjectLabels,
+
+                    datasets: [{
+                        label: "Class Average (%)",
+                        data: subjectScores,
+                        backgroundColor: "#a58ae9",
+                        borderRadius: 7
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

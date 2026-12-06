@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cortex Connect | Teacher Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f7fc;
+            color: #292844;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-right: 1px solid #eeeaf8;
+            box-shadow: 3px 0 20px rgba(40, 35, 90, 0.03);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            padding-left: 8px;
+            color: #292844;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            background: linear-gradient(110deg, #6C4CEB, #3185E8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-title {
+            color: #aaa6bc;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 15px 10px 13px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #77758e;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.25s ease;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: linear-gradient(110deg, #6C4CEB, #3185E8);
+            color: white;
+            box-shadow: 0 5px 14px rgba(108, 76, 235, 0.20);
+        }
+
+        .sidebar a:hover:not(.active) {
+            background: #f1efff;
+            color: #6C4CEB;
+        }
+
+        .sidebar a.active:hover {
+            color: white;
+        }
+
+        /* LOGOUT */
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid #f0eef7;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 10px;
+            margin-bottom: 15px;
+        }
+
+        .account-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: #efebff;
+            color: #6546d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .account-details strong {
+            display: block;
+            font-size: 12px;
+            color: #34324e;
+        }
+
+        .account-details span {
+            font-size: 11px;
+            color: #9996ad;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 12px;
+            background: #f7f5ff;
+            border: 1px solid #e9e4f5;
+            color: #6546d9;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .logout:hover {
+            background: #eeeaff;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 260px;
+            padding: 35px 45px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #292844;
+        }
+
+        .header p {
+            color: #9693a9;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .teacher-badge {
+            background: white;
+            border: 1px solid #eeeaf6;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #68647f;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(115deg, #6548dc, #3489e8);
+            color: white;
+            padding: 32px;
+            border-radius: 17px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(89, 83, 204, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -60px;
+            top: -110px;
+            background: rgba(255,255,255,0.09);
+            border-radius: 50%;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.8;
+            opacity: 0.92;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* STATISTICS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            border: 1px solid #efedf6;
+            box-shadow: 0 4px 18px rgba(40, 35, 90, 0.035);
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 25px rgba(40, 35, 90, 0.08);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .card p {
+            color: #9290a5;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .card h2 {
+            font-size: 29px;
+            color: #302e4d;
+            font-weight: 800;
+        }
+
+        .card small {
+            color: #a5a2b5;
+            font-size: 11px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .purple {
+            background: #efebff;
+            color: #704ee7;
+        }
+
+        .blue {
+            background: #e9f3ff;
+            color: #3185e8;
+        }
+
+        .green {
+            background: #e8f9f0;
+            color: #23a36b;
+        }
+
+        .orange {
+            background: #fff2e6;
+            color: #e58a35;
+        }
+
+        /* SECTION */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid #eeebf7;
+            box-shadow: 0 4px 18px rgba(40, 35, 90, 0.035);
+            overflow-x: auto;
+        }
+
+        .section-header {
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 18px;
+            color: #302e4d;
+            margin-bottom: 7px;
+        }
+
+        .section-header p {
+            color: #9996aa;
+            font-size: 12px;
+        }
+
+        /* TABLES */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th,
+        td {
+            padding: 16px 12px;
+            text-align: left;
+            border-bottom: 1px solid #f0eef6;
+            font-size: 12px;
+        }
+
+        th {
+            color: #9693a8;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #48465f;
+        }
+
+        tbody tr:hover {
+            background: #faf9ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* BADGES */
+
+        .badge {
+            display: inline-block;
+            background: #efebff;
+            color: #6546d9;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .completed-badge {
+            background: #e8f9f0;
+            color: #23945f;
+        }
+
+        .progress-badge {
+            background: #fff3e6;
+            color: #d47b24;
+        }
+
+        .empty {
+            color: #9693a8;
+            padding: 20px 0;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #aaa7b9;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1150px) {
+
+            .sidebar {
+                width: 230px;
+            }
+
+            .main {
+                margin-left: 230px;
+                padding: 30px 25px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 800px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-bottom {
+                margin-top: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 20px;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .main {
+                padding: 20px 15px;
+            }
+
+            .sidebar {
+                padding: 20px 15px;
+            }
+
+            .sidebar-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Cortex<span>Connect</span>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('teacher_dashboard') }}" class="active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('teacher_questions') }}">
+                <span class="nav-icon">▤</span>
+                Question Bank
+            </a>
+
+            <a href="{{ url_for('teacher_add_question') }}">
+                <span class="nav-icon">＋</span>
+                Add Question
+            </a>
+
+            <a href="{{ url_for('teacher_students') }}">
+                <span class="nav-icon">♙</span>
+                Students
+            </a>
+
+            <a href="{{ url_for('teacher_performance') }}">
+                <span class="nav-icon">▥</span>
+                Performance
+            </a>
+
+            <a href="{{ url_for('teacher_analytics') }}">
+                <span class="nav-icon">◈</span>
+                Performance Analytics
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="nav-title">ACCOUNT</div>
+
+            <div class="account-info">
+
+                <div class="account-avatar">
+                    {{ current_user.name[0]|upper }}
+                </div>
+
+                <div class="account-details">
+                    <strong>{{ current_user.name }}</strong>
+                    <span>Teacher Account</span>
+                </div>
+
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout">
+                    ↪ &nbsp; Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+                <h1>Teacher Dashboard</h1>
+                <p>Your academic management workspace</p>
+            </div>
+
+            <div class="teacher-badge">
+                👤 &nbsp; {{ current_user.name }} | Teacher
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h2>Welcome, {{ current_user.name }}! 👋</h2>
+
+            <p>
+                Manage your question bank, monitor student progress,
+                review viva sessions and analyse academic performance
+                from one place.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-top">
+                    <p>Total Students</p>
+                    <div class="stat-icon purple">♙</div>
+                </div>
+
+                <h2>{{ total_students }}</h2>
+                <small>Registered student accounts</small>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-top">
+                    <p>Total Subjects</p>
+                    <div class="stat-icon blue">▦</div>
+                </div>
+
+                <h2>{{ total_subjects }}</h2>
+                <small>Available academic subjects</small>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-top">
+                    <p>Total Questions</p>
+                    <div class="stat-icon green">▤</div>
+                </div>
+
+                <h2>{{ total_questions }}</h2>
+                <small>Questions in the question bank</small>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-top">
+                    <p>Total Viva Sessions</p>
+                    <div class="stat-icon orange">◷</div>
+                </div>
+
+                <h2>{{ total_sessions }}</h2>
+                <small>Student practice attempts</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECT OVERVIEW -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2>Subject Overview</h2>
+
+                <p>
+                    View the question distribution across subjects.
+                </p>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Subject</th>
+                        <th>MCQ Questions</th>
+                        <th>Descriptive Questions</th>
+                        <th>Total Questions</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for subject in subject_data %}
+
+                    <tr>
+
+                        <td>{{ subject.name }}</td>
+
+                        <td>{{ subject.mcq }}</td>
+
+                        <td>{{ subject.desc }}</td>
+
+                        <td>
+                            <span class="badge">
+                                {{ subject.total }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No subjects available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- RECENT VIVA SESSIONS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <h2>Recent Viva Sessions</h2>
+
+                <p>
+                    Monitor the latest student viva practice activities.
+                </p>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Mode</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for session in recent_sessions %}
+
+                    <tr>
+
+                        <td>{{ session.student.name }}</td>
+
+                        <td>{{ session.subject.name }}</td>
+
+                        <td>{{ session.mode|capitalize }}</td>
+
+                        <td>
+
+                            {% if session.finished_at %}
+
+                                {{ "%.1f"|format(session.percent or 0) }}%
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if session.finished_at %}
+
+                                <span class="badge completed-badge">
+                                    Completed
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge progress-badge">
+                                    In Progress
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="5" class="empty">
+                            No viva sessions available yet.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 Cortex Connect |
+            Intelligent Learning and Viva Practice Platform
+        </footer>
+
+
+    </main>
+
+</body>
+
+</html>

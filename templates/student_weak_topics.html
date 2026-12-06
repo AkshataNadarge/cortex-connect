@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weak Topic Analysis | Cortex Connect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5fc;
+            padding: 35px;
+            color: #292747;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #7453df, #4c70df);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+        .topic-card, .empty {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .progress {
+            height: 9px;
+            background: #ececf4;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+        }
+
+        .weak {
+            background: #e74c3c;
+        }
+
+        .improvement {
+            background: #f39c12;
+        }
+
+        .strong {
+            background: #27ae60;
+        }
+
+        .details {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .recommendation {
+            background: #f5f3ff;
+            padding: 12px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #6546d7;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>◈ Weak Topic Analysis</h1>
+
+    <p class="subtitle">
+        Understand your performance and identify topics that need more practice.
+    </p>
+
+    <div class="summary">
+        <h2>Your Learning Analysis</h2>
+        <p>Topics analysed: <strong>{{ total_topics }}</strong></p>
+        <p style="margin-top: 8px;">
+            Analysis is based on answers from completed viva sessions.
+        </p>
+    </div>
+
+    <!-- WEAK TOPICS -->
+    <div class="section">
+
+        <h2>🔴 Weak Topics</h2>
+
+        {% if weak_topics %}
+
+            {% for item in weak_topics %}
+
+                <div class="topic-card">
+
+                    <div class="topic-header">
+                        <h3>{{ item.topic }}</h3>
+                        <strong>{{ item.percentage }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar weak"
+                             style="width: {{ item.percentage }}%;">
+                        </div>
+                    </div>
+
+                    <p class="details">
+                        {{ item.subject }} |
+                        {{ item.unit }} |
+                        {{ item.attempts }} attempts
+                    </p>
+
+                    <div class="recommendation">
+                        <strong>Recommendation:</strong>
+                        {{ item.recommendation }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No weak topics identified yet. Complete more viva sessions.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- IMPROVEMENT TOPICS -->
+    <div class="section">
+
+        <h2>🟠 Needs Improvement</h2>
+
+        {% if improvement_topics %}
+
+            {% for item in improvement_topics %}
+
+                <div class="topic-card">
+
+                    <div class="topic-header">
+                        <h3>{{ item.topic }}</h3>
+                        <strong>{{ item.percentage }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar improvement"
+                             style="width: {{ item.percentage }}%;">
+                        </div>
+                    </div>
+
+                    <p class="details">
+                        {{ item.subject }} |
+                        {{ item.unit }} |
+                        {{ item.attempts }} attempts
+                    </p>
+
+                    <div class="recommendation">
+                        <strong>Recommendation:</strong>
+                        {{ item.recommendation }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No topics currently fall in this category.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- STRONG TOPICS -->
+    <div class="section">
+
+        <h2>🟢 Strong Topics</h2>
+
+        {% if strong_topics %}
+
+            {% for item in strong_topics %}
+
+                <div class="topic-card">
+
+                    {% for item in strong_topics %}
+                    {% endfor %}
+
+                    <div class="topic-header">
+                        <h3>{{ item.topic }}</h3>
+                        <strong>{{ item.percentage }}%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar strong"
+                             style="width: {{ item.percentage }}%;">
+                        </div>
+                    </div>
+
+                    <p class="details">
+                        {{ item.subject }} |
+                        {{ item.unit }} |
+                        {{ item.attempts }} attempts
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                Complete more viva sessions to identify your strong topics.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('student_dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

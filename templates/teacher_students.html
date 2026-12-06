@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f6fc;
+            color: #292844;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #211d4b;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d6d3ef;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #443b87;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 13px;
+            margin-top: 30px;
+            background: #443b87;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #85839b;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .count {
+            background: #eeeaff;
+            color: #6546d9;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.04);
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            font-size: 18px;
+            margin-bottom: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            background: #f8f7fd;
+            color: #77758e;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 17px 12px;
+            border-bottom: 1px solid #f0eff6;
+            font-size: 13px;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #302c58;
+        }
+
+        .roll {
+            background: #f0edff;
+            color: #6546d9;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .performance-btn {
+            background: #6546d9;
+            color: white;
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #85839b;
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">Cortex Connect</div>
+
+        <a href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('teacher_questions') }}">Question Bank</a>
+
+        <a href="{{ url_for('teacher_add_question') }}">Add Question</a>
+
+        <a href="{{ url_for('teacher_students') }}" class="active">Students</a>
+
+        <a href="{{ url_for('teacher_performance') }}">Performance</a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Students</h1>
+                <p>View and manage registered student accounts.</p>
+            </div>
+
+            <div class="count">
+                Total Students: {{ students|length }}
+            </div>
+
+        </div>
+
+
+        <div class="table-card">
+
+            <h2>Registered Students</h2>
+
+            {% if students %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Email Address</th>
+                        <th>Viva Attempts</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td class="student-name">
+                            {{ student.name }}
+                        </td>
+
+                        <td>
+                            <span class="roll">
+                                {{ student.roll_no or 'N/A' }}
+                            </span>
+                        </td>
+
+                        <td>{{ student.email }}</td>
+
+                        <td>
+                            {{ student.sessions|length }}
+                        </td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('teacher_performance', student_id=student.id) }}"
+                                class="performance-btn"
+                            >
+                                View Performance
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="empty">
+                <h3>No students registered yet.</h3>
+                <p>Registered student accounts will appear here.</p>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

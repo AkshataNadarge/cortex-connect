@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f6fc;
+            color: #292844;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #211d4b;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d6d3ef;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #443b87;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 13px;
+            margin-top: 30px;
+            background: #443b87;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #85839b;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .filter-card,
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.04);
+            margin-bottom: 25px;
+        }
+
+        .filter-card form {
+            display: flex;
+            align-items: end;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #deddec;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+        }
+
+        .filter-btn {
+            padding: 12px 22px;
+            background: #6546d9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            padding: 12px 22px;
+            background: #eeeeF5;
+            color: #55536d;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .table-card h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 12px;
+            background: #f8f7fd;
+            color: #77758e;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f0eff6;
+            font-size: 13px;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #302c58;
+        }
+
+        .score {
+            color: #6546d9;
+            font-weight: 800;
+        }
+
+        .readiness {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .ready {
+            background: #e4f8eb;
+            color: #258044;
+        }
+
+        .moderate {
+            background: #fff4d9;
+            color: #a56a00;
+        }
+
+        .needs-work {
+            background: #ffe9e9;
+            color: #bd3030;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #85839b;
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">Cortex Connect</div>
+
+        <a href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('teacher_questions') }}">Question Bank</a>
+
+        <a href="{{ url_for('teacher_add_question') }}">Add Question</a>
+
+        <a href="{{ url_for('teacher_students') }}">Students</a>
+
+        <a href="{{ url_for('teacher_performance') }}" class="active">
+            Performance
+        </a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>Student Performance</h1>
+
+            <p>Monitor student learning progress and viva results.</p>
+
+        </div>
+
+
+        <!-- FILTER SECTION -->
+
+        <div class="filter-card">
+
+            <form method="GET" action="{{ url_for('teacher_performance') }}">
+
+                <div class="filter-group">
+
+                    <label for="student_id">Select Student</label>
+
+                    <select name="student_id" id="student_id">
+
+                        <option value="">All Students</option>
+
+                        {% for student in students %}
+
+                            <option
+                                value="{{ student.id }}"
+                                {% if selected_student == student.id %}selected{% endif %}
+                            >
+                                {{ student.name }} — {{ student.roll_no }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="subject_id">Select Subject</label>
+
+                    <select name="subject_id" id="subject_id">
+
+                        <option value="">All Subjects</option>
+
+                        {% for subject in subjects %}
+
+                            <option
+                                value="{{ subject.id }}"
+                                {% if selected_subject == subject.id %}selected{% endif %}
+                            >
+                                {{ subject.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="filter-btn">
+                    Apply Filters
+                </button>
+
+                <a href="{{ url_for('teacher_performance') }}" class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- PERFORMANCE TABLE -->
+
+        <div class="table-card">
+
+            <h2>Viva Performance Records</h2>
+
+            {% if sessions %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Roll Number</th>
+                            <th>Subject</th>
+                            <th>Viva Mode</th>
+                            <th>Score</th>
+                            <th>Readiness</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for session in sessions %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            <td class="student-name">
+                                {{ session.student.name }}
+                            </td>
+
+                            <td>
+                                {{ session.student.roll_no or 'N/A' }}
+                            </td>
+
+                            <td>
+                                {{ session.subject.name }}
+                            </td>
+
+                            <td>
+                                {{ session.mode }}
+                            </td>
+
+                            <td class="score">
+                                {{ "%.1f"|format(session.percent or 0) }}%
+                            </td>
+
+                            <td>
+
+                                {% set readiness = (session.readiness or 'Not evaluated')|lower %}
+
+                                {% if 'ready' in readiness %}
+                                    <span class="readiness ready">
+                                        {{ session.readiness }}
+                                    </span>
+
+                                {% elif 'moderate' in readiness or 'average' in readiness %}
+                                    <span class="readiness moderate">
+                                        {{ session.readiness }}
+                                    </span>
+
+                                {% elif readiness == 'not evaluated' %}
+                                    <span class="readiness moderate">
+                                        Not evaluated
+                                    </span>
+
+                                {% else %}
+                                    <span class="readiness needs-work">
+                                        {{ session.readiness }}
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {% if session.finished_at %}
+                                    {{ session.finished_at.strftime('%d %b %Y') }}
+                                {% else %}
+                                    In Progress
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <h3>No performance records found.</h3>
+
+                <p>Student viva results will appear here after sessions are completed.</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

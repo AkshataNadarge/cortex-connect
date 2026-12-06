@@ -1,0 +1,460 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080e20;
+    color: white;
+}
+
+/* Navbar */
+
+.navbar {
+    height: 80px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13, 22, 48, 0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    margin-right: 8px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.nav-button,
+.primary-button {
+    background: linear-gradient(90deg, #2563eb, #9333ea);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(59,130,246,0.4);
+}
+
+/* Hero section */
+
+.hero {
+    min-height: 600px;
+    padding: 90px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+
+    background:
+        radial-gradient(circle at 80% 40%, #312e8170, transparent 35%),
+        radial-gradient(circle at 15% 80%, #07598555, transparent 35%),
+        #080e20;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tagline {
+    color: #38bdf8;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-content p {
+    color: #aab6cc;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.secondary-button {
+    border: 1px solid #64748b;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.secondary-button:hover {
+    background: #1e293b;
+}
+
+.trust-text {
+    margin-top: 30px;
+    color: #8190a9;
+    font-size: 12px;
+}
+
+/* AI card */
+
+.hero-visual {
+    position: relative;
+    width: 400px;
+    min-width: 300px;
+}
+
+.ai-card {
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+
+    background: rgba(30, 41, 75, 0.55);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 20px 70px rgba(0,0,0,0.4);
+    animation: float 4s ease-in-out infinite;
+}
+
+.ai-icon {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.ai-card h2 {
+    margin-bottom: 15px;
+}
+
+.ai-card p {
+    color: #aab6cc;
+}
+
+.status {
+    margin: 25px auto;
+    color: #86efac;
+    font-size: 14px;
+}
+
+.status-dot {
+    display: inline-block;
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 8px;
+}
+
+.question-box {
+    padding: 15px;
+    background: rgba(59,130,246,0.15);
+    border-radius: 12px;
+    color: #bfdbfe;
+}
+
+/* Floating cards */
+
+.floating-card {
+    position: absolute;
+    padding: 15px 20px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card-one {
+    top: 30px;
+    right: -50px;
+}
+
+.card-two {
+    bottom: 30px;
+    left: -50px;
+}
+
+/* Features */
+
+.features {
+    padding: 80px 8%;
+    text-align: center;
+    background: #0d162d;
+}
+
+.features h2,
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #94a3b8;
+    margin-bottom: 45px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px 20px;
+    background: #17233e;
+    border: 1px solid #263754;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+}
+
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #aab6cc;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* About */
+
+.about {
+    padding: 80px 15%;
+    text-align: center;
+}
+
+.about p {
+    color: #aab6cc;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050a16;
+    color: #8190a9;
+    font-size: 13px;
+}
+
+/* Animation */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin: 40px auto;
+    }
+
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-visual {
+        width: 90%;
+        min-width: 0;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .floating-card {
+        display: none;
+    }
+}
+/* =====================================================
+   CORTEX CONNECT - PHASE 11 DESIGN SYSTEM
+===================================================== */
+
+:root {
+    --primary: #6C4CEB;
+    --secondary: #3185E8;
+    --primary-dark: #5140C8;
+
+    --sidebar-bg: #211D4B;
+    --page-bg: #F5F6FC;
+    --card-bg: #FFFFFF;
+
+    --text-primary: #292844;
+    --text-secondary: #85839B;
+
+    --border-color: #EEEEF5;
+
+    --gradient: linear-gradient(110deg, #6C4CEB, #3185E8);
+
+    --shadow-sm: 0 4px 15px rgba(40, 35, 90, 0.05);
+    --shadow-md: 0 8px 25px rgba(40, 35, 90, 0.09);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* Global dashboard foundation */
+
+.dashboard-body {
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Reusable cards */
+
+.dashboard-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: 0.25s ease;
+}
+
+.dashboard-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Reusable gradient button */
+
+.gradient-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--gradient);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.gradient-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(108, 76, 235, 0.25);
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(108, 76, 235, 0.45);
+    outline-offset: 3px;
+}
+
+/* Responsive foundation */
+
+@media (max-width: 768px) {
+    .dashboard-card {
+        border-radius: 12px;
+    }
+}

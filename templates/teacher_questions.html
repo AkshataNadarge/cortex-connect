@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Question Bank | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f6fc;
+            color: #292844;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #211d4b;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d6d3ef;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #443b87;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 13px;
+            margin-top: 30px;
+            background: #443b87;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #85839b;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .add-btn {
+            background: #6546d9;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .add-btn:hover {
+            background: #5032bd;
+        }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.04);
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        select {
+            padding: 12px;
+            border: 1px solid #deddec;
+            border-radius: 8px;
+            min-width: 220px;
+            outline: none;
+        }
+
+        .filter-btn {
+            padding: 12px 20px;
+            background: #e8e2ff;
+            color: #593cc4;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eeeef4;
+            font-size: 13px;
+        }
+
+        th {
+            color: #77758e;
+            font-weight: 600;
+            background: #faf9ff;
+        }
+
+        td {
+            line-height: 1.6;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .mcq {
+            background: #e5f1ff;
+            color: #2364ad;
+        }
+
+        .descriptive {
+            background: #e8e2ff;
+            color: #593cc4;
+        }
+
+        .important {
+            background: #fff2d9;
+            color: #a56a00;
+        }
+
+        .normal {
+            background: #eeeeee;
+            color: #666666;
+        }
+
+        .edit-btn {
+            background: #e8e2ff;
+            color: #593cc4;
+            text-decoration: none;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #ffe5e5;
+            color: #bd3030;
+            border: none;
+            padding: 7px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .flash.success {
+            background: #e8f8ec;
+            color: #237a3c;
+        }
+
+        .flash.danger {
+            background: #fff0f0;
+            color: #bd3030;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #85839b;
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">Cortex Connect</div>
+
+        <a href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('teacher_questions') }}" class="active">
+            Question Bank
+        </a>
+
+        <a href="{{ url_for('teacher_add_question') }}">
+            Add Question
+        </a>
+
+        <a href="{{ url_for('teacher_students') }}">
+            Students
+        </a>
+
+        <a href="{{ url_for('teacher_performance') }}">
+            Performance
+        </a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Question Bank</h1>
+                <p>Manage and organize your academic questions.</p>
+            </div>
+
+            <a href="{{ url_for('teacher_add_question') }}" class="add-btn">
+                + Add New Question
+            </a>
+
+        </div>
+
+
+        <div class="content">
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <!-- SUBJECT FILTER -->
+
+            <form method="GET" class="filter-form">
+
+                <select name="subject">
+
+                    <option value="">All Subjects</option>
+
+                    {% for subject in subjects %}
+
+                        <option
+                            value="{{ subject.id }}"
+                            {% if selected_subject == subject.id|string %}selected{% endif %}
+                        >
+                            {{ subject.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="filter-btn">
+                    Apply Filter
+                </button>
+
+                <a href="{{ url_for('teacher_questions') }}" class="filter-btn" style="text-decoration:none;">
+                    Clear Filter
+                </a>
+
+            </form>
+
+
+            <!-- QUESTIONS TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Question</th>
+                            <th>Type</th>
+                            <th>Important</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for question in questions %}
+
+                        <tr>
+
+                            <td>
+                                {{ question.topic.unit.subject.name }}
+                            </td>
+
+                            <td>
+                                {{ question.topic.name }}
+                            </td>
+
+                            <td>
+                                {{ question.text[:100] }}
+                                {% if question.text|length > 100 %}...{% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if question.qtype == 'mcq' %}
+
+                                    <span class="badge mcq">MCQ</span>
+
+                                {% else %}
+
+                                    <span class="badge descriptive">Descriptive</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if question.important %}
+
+                                    <span class="badge important">Important</span>
+
+                                {% else %}
+
+                                    <span class="badge normal">Normal</span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('teacher_edit_question', question_id=question.id) }}"
+                                    class="edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('teacher_delete_question', question_id=question.id) }}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this question?');"
+                                >
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No questions found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cortex Connect | Viva Results</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f6f7fc;
+            color: #252842;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 72px;
+            background: white;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ececf4;
+            box-shadow: 0 3px 15px rgba(30, 35, 80, 0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 21px;
+            font-weight: 800;
+            color: #292b48;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6657dc, #3985e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 19px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1000px;
+            margin: 38px auto;
+            padding: 0 20px;
+        }
+
+        .title {
+            margin-bottom: 25px;
+        }
+
+        .title-label {
+            display: inline-block;
+            background: #eeedff;
+            color: #6254d5;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            margin-bottom: 12px;
+        }
+
+        .title h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #85899e;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* RESULT CARD */
+
+        .result-card {
+            background: white;
+            border: 1px solid #ededf5;
+            border-radius: 19px;
+            padding: 38px 25px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(35, 40, 90, 0.055);
+            margin-bottom: 22px;
+        }
+
+        .result-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 23px;
+            background: #f1efff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 37px;
+            margin: 0 auto 18px;
+        }
+
+        .result-card h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .result-description {
+            color: #9296a8;
+            font-size: 13px;
+        }
+
+        .score {
+            font-size: 61px;
+            font-weight: 800;
+            background: linear-gradient(120deg, #6252d5, #3281e3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 13px 0;
+        }
+
+        .readiness {
+            display: inline-block;
+            padding: 10px 19px;
+            background: #eeedff;
+            color: #5548cb;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-top: 16px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            border: 1px solid #ededf5;
+            box-shadow: 0 4px 16px rgba(35, 40, 90, 0.035);
+        }
+
+        .stat-label {
+            color: #85899c;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .stat h2 {
+            color: #5548cb;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        /* EVALUATION SECTION */
+
+        .section {
+            background: white;
+            padding: 28px;
+            border-radius: 17px;
+            border: 1px solid #ededf5;
+            box-shadow: 0 4px 18px rgba(35, 40, 90, 0.035);
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .section-tag {
+            color: #6254d5;
+            background: #f0efff;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ANSWER ITEM */
+
+        .answer-item {
+            padding: 23px 0;
+            border-bottom: 1px solid #eeeeF5;
+        }
+
+        .answer-item:first-of-type {
+            padding-top: 0;
+        }
+
+        .answer-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.7;
+            color: #292b48;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #eeedff;
+            color: #5d50d1;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #edf8f1;
+            color: #26804c;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .answer-text {
+            color: #555b73;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .answer-text strong {
+            color: #30334e;
+        }
+
+        /* FEEDBACK */
+
+        .feedback {
+            background: #f5f4ff;
+            border: 1px solid #eae8ff;
+            padding: 15px;
+            border-radius: 11px;
+            color: #5548cb;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .feedback strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* MODEL ANSWER */
+
+        .model-answer {
+            background: #f0faf4;
+            border: 1px solid #d9f0e1;
+            padding: 15px;
+            border-radius: 11px;
+            color: #247044;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .model-answer strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            color: #9296a8;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: linear-gradient(120deg, #6252d5, #3281e3);
+            color: white;
+            box-shadow: 0 5px 13px rgba(83, 91, 210, 0.18);
+        }
+
+        .primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 17px rgba(83, 91, 210, 0.25);
+        }
+
+        .secondary {
+            background: white;
+            color: #5548cb;
+            border: 1px solid #dedcfb;
+        }
+
+        .secondary:hover {
+            background: #f5f3ff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #a0a3b2;
+            padding: 22px;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            .container {
+                margin: 27px auto;
+            }
+
+            .title h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .score {
+                font-size: 47px;
+            }
+
+            .result-card,
+            .section {
+                padding: 22px;
+            }
+
+            .question-top {
+                flex-direction: column;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                ✦
+            </div>
+
+            Cortex Connect
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+
+        <!-- PAGE TITLE -->
+
+        <div class="title">
+
+            <span class="title-label">
+                PERFORMANCE REPORT
+            </span>
+
+            <h1>Viva Practice Results</h1>
+
+            <p>
+                Your practice session has been completed.
+                Review your performance and learn from the feedback below.
+            </p>
+
+        </div>
+
+
+        <!-- OVERALL RESULT -->
+
+        <section class="result-card">
+
+            <div class="result-icon">
+
+                {% if percentage >= 75 %}
+                    🏆
+                {% elif percentage >= 50 %}
+                    ⭐
+                {% else %}
+                    📚
+                {% endif %}
+
+            </div>
+
+
+            <h2>Session Completed!</h2>
+
+            <p class="result-description">
+                Your overall performance
+            </p>
+
+
+            <div class="score">
+                {{ percentage|round(1) }}%
+            </div>
+
+
+            <div class="readiness">
+                {{ readiness }}
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE STATISTICS -->
+
+        <section class="stats">
+
+
+            <div class="stat">
+
+                <p class="stat-label">
+                    Questions Attempted
+                </p>
+
+                <h2>
+                    {{ answers|length }}
+                </h2>
+
+            </div>
+
+
+            <div class="stat">
+
+                <p class="stat-label">
+                    Marks Obtained
+                </p>
+
+                <h2>
+                    {{ total_marks|round(1) }}
+                </h2>
+
+            </div>
+
+
+            <div class="stat">
+
+                <p class="stat-label">
+                    Maximum Marks
+                </p>
+
+                <h2>
+                    {{ maximum_marks|round(1) }}
+                </h2>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- QUESTION-WISE EVALUATION -->
+
+        <section class="section">
+
+
+            <div class="section-heading">
+
+                <h2>
+                    Question-wise Evaluation
+                </h2>
+
+                <span class="section-tag">
+                    {{ answers|length }} QUESTIONS
+                </span>
+
+            </div>
+
+
+            {% for answer in answers %}
+
+
+                <div class="answer-item">
+
+
+                    <div class="question-top">
+
+                        <div class="question">
+                            {{ answer.question.text }}
+                        </div>
+
+                        <span class="question-number">
+                            Q{{ loop.index }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="marks">
+                        Marks Obtained: {{ answer.marks|round(1) }}
+                    </div>
+
+
+                    <!-- STUDENT ANSWER -->
+
+                    <div class="answer-text">
+
+                        <strong>Your Answer:</strong><br>
+
+                        {{ answer.transcript or "No answer submitted" }}
+
+                    </div>
+
+
+                    <!-- FEEDBACK -->
+
+                    <div class="feedback">
+
+                        <strong>💡 Evaluation Feedback</strong>
+
+                        {{ answer.feedback or "No feedback available." }}
+
+                    </div>
+
+
+                    <!-- MODEL ANSWER -->
+
+                    {% if answer.question.model_answer %}
+
+                        <div class="model-answer">
+
+                            <strong>📖 Suggested Answer</strong>
+
+                            {{ answer.question.model_answer }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <div class="empty-state">
+
+                    No answers were recorded for this session.
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="buttons">
+
+
+            <a
+                href="{{ url_for('student_dashboard') }}"
+                class="button primary">
+
+                ← Back to Dashboard
+
+            </a>
+
+
+            <a
+                href="{{ url_for('start_viva', subject_id=viva.subject_id) }}"
+                class="button secondary">
+
+                Practise Again →
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Cortex Connect | Intelligent Learning Platform
+
+    </footer>
+
+
+</body>
+
+</html>

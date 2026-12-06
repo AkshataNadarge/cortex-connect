@@ -1,0 +1,125 @@
+subject,unit_no,unit_title,unit_marks,topic
+Programming in C,1,Basics of C Programming,12,Fundamentals of Algorithms
+Programming in C,1,Basics of C Programming,12,Introduction to C
+Programming in C,1,Basics of C Programming,12,Character Set and Tokens
+Programming in C,1,Basics of C Programming,12,Keywords and Identifiers
+Programming in C,1,Basics of C Programming,12,Constants and Variables
+Programming in C,1,Basics of C Programming,12,Data Types and Type Conversion
+Programming in C,1,Basics of C Programming,12,Input and Output Functions
+Programming in C,1,Basics of C Programming,12,Arithmetic Operators
+Programming in C,1,Basics of C Programming,12,Shift and Bitwise Operators
+Programming in C,1,Basics of C Programming,12,sizeof Operator
+Programming in C,2,Control Structures,16,Relational and Logical Operators
+Programming in C,2,Control Structures,16,if Statement
+Programming in C,2,Control Structures,16,if-else Statement
+Programming in C,2,Control Structures,16,Nested if-else
+Programming in C,2,Control Structures,16,if-else Ladder
+Programming in C,2,Control Structures,16,switch Statement
+Programming in C,2,Control Structures,16,while Loop
+Programming in C,2,Control Structures,16,do-while Loop
+Programming in C,2,Control Structures,16,for Loop
+Programming in C,2,Control Structures,16,goto Statement
+Programming in C,2,Control Structures,16,break and continue Statements
+Programming in C,3,Arrays and Structure,16,Characteristics of Arrays
+Programming in C,3,Arrays and Structure,16,One Dimensional Arrays
+Programming in C,3,Arrays and Structure,16,Two Dimensional Arrays
+Programming in C,3,Arrays and Structure,16,Array Declaration and Initialization
+Programming in C,3,Arrays and Structure,16,Operations on Arrays
+Programming in C,3,Arrays and Structure,16,Character and String Input Output
+Programming in C,3,Arrays and Structure,16,String Operations
+Programming in C,3,Arrays and Structure,16,Structures
+Programming in C,3,Arrays and Structure,16,Array of Structures
+Programming in C,3,Arrays and Structure,16,typedef and enum
+Programming in C,4,Functions,14,Concept and Need of Functions
+Programming in C,4,Functions,14,Library Functions
+Programming in C,4,Functions,14,Math Functions
+Programming in C,4,Functions,14,String Handling Functions
+Programming in C,4,Functions,14,getchar and putchar
+Programming in C,4,Functions,14,malloc and calloc
+Programming in C,4,Functions,14,User Defined Functions
+Programming in C,4,Functions,14,Function Declaration and Definition
+Programming in C,4,Functions,14,Local and Global Variables
+Programming in C,4,Functions,14,Call by Value and Call by Reference
+Programming in C,4,Functions,14,Return Statement and Return Types
+Programming in C,4,Functions,14,Recursive Functions
+Programming in C,5,Pointers,12,Introduction to Pointers
+Programming in C,5,Pointers,12,Pointer Declaration and Initialization
+Programming in C,5,Pointers,12,Address and Dereference Operators
+Programming in C,5,Pointers,12,Pointer Arithmetic
+Programming in C,5,Pointers,12,Pointer to Array
+Programming in C,5,Pointers,12,Pointer and String
+Programming in C,5,Pointers,12,Function Handling Using Pointers
+Programming in C,5,Pointers,12,Pointers to Structure
+Java Programming,1,Basic Syntactical Constructs in Java,12,Java Features
+Java Programming,1,Basic Syntactical Constructs in Java,12,Java Programming Environment
+Java Programming,1,Basic Syntactical Constructs in Java,12,Classes and Objects
+Java Programming,1,Basic Syntactical Constructs in Java,12,Java Tokens and Data Types
+Java Programming,1,Basic Syntactical Constructs in Java,12,Symbolic Constants
+Java Programming,1,Basic Syntactical Constructs in Java,12,Scope of Variables
+Java Programming,1,Basic Syntactical Constructs in Java,12,Typecasting
+Java Programming,1,Basic Syntactical Constructs in Java,12,Operators and Expressions
+Java Programming,1,Basic Syntactical Constructs in Java,12,Decision Making and Looping
+Java Programming,1,Basic Syntactical Constructs in Java,12,Arrays and Strings
+Java Programming,1,Basic Syntactical Constructs in Java,12,StringBuffer and Vectors
+Java Programming,1,Basic Syntactical Constructs in Java,12,Wrapper Classes
+Java Programming,1,Basic Syntactical Constructs in Java,12,Constructors and Methods
+Java Programming,1,Basic Syntactical Constructs in Java,12,Constructor Overloading
+Java Programming,1,Basic Syntactical Constructs in Java,12,Method Overloading
+Java Programming,1,Basic Syntactical Constructs in Java,12,Command Line Arguments
+Java Programming,1,Basic Syntactical Constructs in Java,12,Garbage Collection
+Java Programming,1,Basic Syntactical Constructs in Java,12,Visibility Control
+Java Programming,2,Inheritance Interface and Packages,12,Concept of Inheritance
+Java Programming,2,Inheritance Interface and Packages,12,Types of Inheritance
+Java Programming,2,Inheritance Interface and Packages,12,Method Overriding
+Java Programming,2,Inheritance Interface and Packages,12,Final Variables and Methods
+Java Programming,2,Inheritance Interface and Packages,12,super Keyword
+Java Programming,2,Inheritance Interface and Packages,12,Abstract Classes and Methods
+Java Programming,2,Inheritance Interface and Packages,12,Interfaces
+Java Programming,2,Inheritance Interface and Packages,12,Implementing Interfaces
+Java Programming,2,Inheritance Interface and Packages,12,Extending Interfaces
+Java Programming,2,Inheritance Interface and Packages,12,Packages
+Java Programming,2,Inheritance Interface and Packages,12,Creating and Accessing Packages
+Java Programming,2,Inheritance Interface and Packages,12,Import and Static Import
+Java Programming,3,Exception Handling and Multithreading,12,Types of Errors and Exceptions
+Java Programming,3,Exception Handling and Multithreading,12,try and catch Statements
+Java Programming,3,Exception Handling and Multithreading,12,throws and finally Statements
+Java Programming,3,Exception Handling and Multithreading,12,Built-in Exceptions
+Java Programming,3,Exception Handling and Multithreading,12,User Defined Exceptions
+Java Programming,3,Exception Handling and Multithreading,12,Multithreading
+Java Programming,3,Exception Handling and Multithreading,12,Creating Threads
+Java Programming,3,Exception Handling and Multithreading,12,Thread Life Cycle
+Java Programming,3,Exception Handling and Multithreading,12,Thread Methods and Priority
+Java Programming,3,Exception Handling and Multithreading,12,Synchronization
+Java Programming,4,Event handling using AWT and Swings Components,16,AWT Components and Containers
+Java Programming,4,Event handling using AWT and Swings Components,16,Labels and Buttons
+Java Programming,4,Event handling using AWT and Swings Components,16,Checkbox and Checkbox Group
+Java Programming,4,Event handling using AWT and Swings Components,16,TextField and TextArea
+Java Programming,4,Event handling using AWT and Swings Components,16,Layout Managers
+Java Programming,4,Event handling using AWT and Swings Components,16,Menu Bars and Dialog Boxes
+Java Programming,4,Event handling using AWT and Swings Components,16,Introduction to Swing
+Java Programming,4,Event handling using AWT and Swings Components,16,AWT and Swing Differences
+Java Programming,4,Event handling using AWT and Swings Components,16,Swing Components
+Java Programming,4,Event handling using AWT and Swings Components,16,Advanced Swing Components
+Java Programming,4,Event handling using AWT and Swings Components,16,Delegation Event Model
+Java Programming,4,Event handling using AWT and Swings Components,16,Event Sources and Listeners
+Java Programming,4,Event handling using AWT and Swings Components,16,Event Classes
+Java Programming,4,Event handling using AWT and Swings Components,16,Event Listener Interfaces
+Java Programming,5,Basics of Network Programming,10,Socket Overview
+Java Programming,5,Basics of Network Programming,10,Client Server Architecture
+Java Programming,5,Basics of Network Programming,10,Reserved Sockets and Proxy Servers
+Java Programming,5,Basics of Network Programming,10,Internet Addressing
+Java Programming,5,Basics of Network Programming,10,Java Networking Classes
+Java Programming,5,Basics of Network Programming,10,InetAddress Class
+Java Programming,5,Basics of Network Programming,10,TCP and Server Sockets
+Java Programming,5,Basics of Network Programming,10,Datagram Sockets and Packets
+Java Programming,5,Basics of Network Programming,10,URL Class
+Java Programming,5,Basics of Network Programming,10,URLConnection Class
+Java Programming,6,Interacting with Database,8,Introduction to JDBC and ODBC
+Java Programming,6,Interacting with Database,8,JDBC Architecture
+Java Programming,6,Interacting with Database,8,Two Tier and Three Tier Models
+Java Programming,6,Interacting with Database,8,Types of JDBC Drivers
+Java Programming,6,Interacting with Database,8,Class Class and DriverManager Class
+Java Programming,6,Interacting with Database,8,Connection Interface
+Java Programming,6,Interacting with Database,8,Statement Interface
+Java Programming,6,Interacting with Database,8,PreparedStatement Interface
+Java Programming,6,Interacting with Database,8,ResultSet Interface

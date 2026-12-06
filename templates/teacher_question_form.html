@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page_title }} | Cortex Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f6fc;
+            color: #292844;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #211d4b;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d6d3ef;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #443b87;
+            color: white;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 13px;
+            margin-top: 30px;
+            background: #443b87;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #85839b;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .form-container {
+            background: white;
+            max-width: 850px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(40, 35, 90, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #33324f;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #deddec;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #7654e8;
+            box-shadow: 0 0 0 3px rgba(118, 84, 232, 0.08);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #85839b;
+            margin-top: 7px;
+        }
+
+        .type-section {
+            background: #faf9ff;
+            border: 1px solid #eeeafc;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .type-section h3 {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input {
+            width: 17px;
+            height: 17px;
+            accent-color: #6546d9;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #6546d9, #7654e8);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            padding: 14px 25px;
+            background: #eeeeF5;
+            color: #55536d;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .flash.success {
+            background: #e8f8ec;
+            color: #237a3c;
+        }
+
+        .flash.danger {
+            background: #fff0f0;
+            color: #bd3030;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .form-container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">Cortex Connect</div>
+
+        <a href="{{ url_for('teacher_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('teacher_questions') }}">Question Bank</a>
+
+        <a href="{{ url_for('teacher_add_question') }}" class="active">
+            Add Question
+        </a>
+
+        <a href="{{ url_for('teacher_students') }}">Students</a>
+
+        <a href="{{ url_for('teacher_performance') }}">Performance</a>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout">Logout</button>
+        </form>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="header">
+
+            <h1>{{ page_title }}</h1>
+
+            <p>Create and manage your academic question bank.</p>
+
+        </div>
+
+
+        <div class="form-container">
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <!-- TOPIC SELECTION -->
+
+                <div class="form-group">
+
+                    <label for="topic_id">Select Topic</label>
+
+                    <select name="topic_id" id="topic_id" required>
+
+                        <option value="">Choose a topic</option>
+
+                        {% for topic in topics %}
+
+                            <option
+                                value="{{ topic.id }}"
+                                {% if question and question.topic_id == topic.id %}selected{% endif %}
+                            >
+                                {{ topic.unit.subject.name }}
+                                — Unit {{ topic.unit.unit_no }}
+                                — {{ topic.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUESTION TYPE -->
+
+                <div class="form-group">
+
+                    <label for="qtype">Question Type</label>
+
+                    <select
+                        name="qtype"
+                        id="qtype"
+                        onchange="toggleFields()"
+                        required
+                    >
+
+                        <option value="mcq"
+                            {% if question and question.qtype == 'mcq' %}selected{% endif %}>
+                            Multiple Choice Question (MCQ)
+                        </option>
+
+                        <option value="descriptive"
+                            {% if question and question.qtype == 'descriptive' %}selected{% endif %}>
+                            Descriptive Question
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- QUESTION TEXT -->
+
+                <div class="form-group">
+
+                    <label for="text">Question</label>
+
+                    <textarea
+                        name="text"
+                        id="text"
+                        placeholder="Enter your question here..."
+                        required
+                    >{{ question.text if question else '' }}</textarea>
+
+                </div>
+
+
+                <!-- MCQ SECTION -->
+
+                <div class="type-section" id="mcqFields">
+
+                    <h3>MCQ Details</h3>
+
+                    <div class="form-group">
+
+                        <label for="options">Answer Options</label>
+
+                        <textarea
+                            name="options"
+                            id="options"
+                            placeholder="A) Option 1 | B) Option 2 | C) Option 3 | D) Option 4"
+                        >{{ question.options if question and question.options else '' }}</textarea>
+
+                        <p class="hint">
+                            Separate the four options using the | symbol.
+                        </p>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="correct">Correct Answer</label>
+
+                        <input
+                            type="text"
+                            name="correct"
+                            id="correct"
+                            placeholder="Example: A"
+                            value="{{ question.correct if question and question.correct else '' }}"
+                        >
+
+                        <p class="hint">
+                            Enter the correct option label, such as A, B, C or D.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCRIPTIVE SECTION -->
+
+                <div class="type-section" id="descFields">
+
+                    <h3>Descriptive Answer Details</h3>
+
+                    <div class="form-group">
+
+                        <label for="model_answer">Model Answer</label>
+
+                        <textarea
+                            name="model_answer"
+                            id="model_answer"
+                            placeholder="Enter the expected answer..."
+                        >{{ question.model_answer if question and question.model_answer else '' }}</textarea>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="keywords">Important Keywords</label>
+
+                        <input
+                            type="text"
+                            name="keywords"
+                            id="keywords"
+                            placeholder="Example: definition|features|advantages"
+                            value="{{ question.keywords if question and question.keywords else '' }}"
+                        >
+
+                        <p class="hint">
+                            Separate keywords using the | symbol.
+                            These can support automated answer evaluation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IMPORTANT QUESTION -->
+
+                <div class="checkbox-group">
+
+                    <input
+                        type="checkbox"
+                        name="important"
+                        id="important"
+                        value="yes"
+                        {% if question and question.important %}checked{% endif %}
+                    >
+
+                    <label for="important">
+                        Mark this as an Important Question
+                    </label>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+                    <button type="submit" class="save-btn">
+                        {{ button_text }}
+                    </button>
+
+                    <a
+                        href="{{ url_for('teacher_questions') }}"
+                        class="cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleFields() {
+
+            const type = document.getElementById("qtype").value;
+
+            const mcqFields = document.getElementById("mcqFields");
+
+            const descFields = document.getElementById("descFields");
+
+            const options = document.getElementById("options");
+
+            const correct = document.getElementById("correct");
+
+            const modelAnswer = document.getElementById("model_answer");
+
+            if (type === "mcq") {
+
+                mcqFields.classList.remove("hidden");
+                descFields.classList.add("hidden");
+
+                options.required = true;
+                correct.required = true;
+                modelAnswer.required = false;
+
+            } else {
+
+                mcqFields.classList.add("hidden");
+                descFields.classList.remove("hidden");
+
+                options.required = false;
+                correct.required = false;
+                modelAnswer.required = true;
+
+            }
+
+        }
+
+        document.addEventListener("DOMContentLoaded", toggleFields);
+
+    </script>
+
+</body>
+</html>
