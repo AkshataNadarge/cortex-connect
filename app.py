@@ -935,6 +935,159 @@ def teacher_login():
         "teacher_login.html"
     )
 
+@app.route(
+    "/teacher-register",
+    methods=["GET", "POST"]
+)
+@limiter.limit("5 per minute", methods=["POST"])
+def teacher_register():
+
+    if current_user.is_authenticated:
+
+        if current_user.role == "teacher":
+            return redirect(
+                url_for("teacher_dashboard")
+            )
+
+        logout_user()
+
+    if request.method == "POST":
+
+        name = request.form.get(
+            "name", ""
+        ).strip()
+
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password", ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password", ""
+        )
+
+        access_code = request.form.get(
+            "access_code", ""
+        ).strip()
+
+        correct_access_code = os.environ.get(
+            "TEACHER_ACCESS_CODE"
+        )
+
+        # Validate required fields
+        if not all([
+            name,
+            email,
+            password,
+            confirm_password,
+            access_code
+        ]):
+            flash(
+                "Please fill in all fields.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Validate email
+        if "@" not in email or "." not in email:
+            flash(
+                "Please enter a valid email address.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Check password length
+        if len(password) < 8:
+            flash(
+                "Password must contain at least 8 characters.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Check password confirmation
+        if password != confirm_password:
+            flash(
+                "Passwords do not match.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Verify teacher access code
+        if not correct_access_code:
+            flash(
+                "Teacher registration is currently unavailable.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        if access_code != correct_access_code:
+            flash(
+                "Invalid teacher access code.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Check duplicate email
+        existing_user = User.query.filter_by(
+            email=email
+        ).first()
+
+        if existing_user:
+            flash(
+                "An account with this email already exists.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("teacher_register")
+            )
+
+        # Create teacher account
+        teacher = User(
+            name=name,
+            email=email,
+            role="teacher"
+        )
+
+        teacher.set_password(password)
+
+        db.session.add(teacher)
+        db.session.commit()
+
+        flash(
+            "Teacher account created successfully. Please log in.",
+            "success"
+        )
+
+        return redirect(
+            url_for("teacher_login")
+        )
+
+    return render_template(
+        "teacher_register.html"
+    )
+
 
 # ============================================================
 # 11. TEACHER DASHBOARD
