@@ -1,6 +1,6 @@
 {
   "name": "Cortex Connect",
-  "short_name": "Cortex",
+  "short_name": "Cortex Connect",
   "description": "AI-powered student learning and viva practice platform.",
   "start_url": "/",
   "scope": "/",
