@@ -1,4 +1,4 @@
-const CACHE_NAME = "cortex-connect-v1";
+const CACHE_NAME = "cortex-connect-v2";
 
 const STATIC_FILES = [
     "/static/style.css",
